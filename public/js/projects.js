@@ -23,7 +23,7 @@ window.JETFIRE_PROJECTS = [
     blurb: "Real estate photo, video and 3D media across Ohio, with a portfolio, destination showcases and an online quote form.",
     image: "img/projects/vsm.jpg", url: "https://vermilionskymedia.com", c1: "#0f172a", c2: "#c2410c" },
   { name: "Black River Aerials", type: "web", label: "Client portal", result: "Maps and 3D models",
-    blurb: "Construction progress mapping with scheduled drone flights. Clients check maps, 3D models and photos on a private project page.",
+    blurb: "Construction progress mapping with scheduled drone flights, plus a quote form and a private client portal for delivering maps, 3D models, photos and video.",
     image: "img/projects/bra.jpg", url: "https://blackriveraerials.com", c1: "#1e293b", c2: "#3b5ba5" },
   { sample: true, name: "Tailwind Coffee", type: "app", label: "iOS + Android", result: "+38% repeat orders",
     blurb: "Order-ahead and loyalty app for a 12-store café chain.", c1: "#7a4b2a", c2: "#d99a5b" },
