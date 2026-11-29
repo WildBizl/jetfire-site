@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local testing with `npm run dev`.
+# This is Cloudflare's always-pass Turnstile test secret.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# RESEND_API_KEY=re_xxx

@@ -120,11 +120,18 @@
     };
 
     var submit = function () {
-      var data = new URLSearchParams(new FormData(form)).toString();
       next.disabled = true;
       next.textContent = "Sending…";
-      return fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data })
-        .then(function (res) { if (!res.ok) throw new Error(res.status); })
+      return fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+        .then(function (res) {
+          return res.json().catch(function () { return { ok: false }; }).then(function (data) {
+            if (!res.ok || !data.ok) {
+              var e = new Error("send failed");
+              e.userMessage = data && data.error;
+              throw e;
+            }
+          });
+        })
         .finally(function () { next.disabled = false; });
     };
 
@@ -157,9 +164,10 @@
       if (step < 3) { step++; show(); return; }
       submit()
         .then(function () { step = 4; show(); form.querySelector(".rq-done").focus(); })
-        .catch(function () {
+        .catch(function (e) {
           show();
-          showError("Your request didn't send. Check your connection and try again, or email us at hello@jetfireapps.com.");
+          if (window.turnstile && window.turnstile.reset) window.turnstile.reset();
+          showError((e && e.userMessage) || "Your request didn't send. Check your connection and try again, or email us at hello@jetfireapps.com.");
         });
     });
 

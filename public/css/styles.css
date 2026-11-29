@@ -226,3 +226,4 @@ main .rq-chip.on,main .tagrow span.res{color:#1f4fc4}
   .stats{gap:22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cf-turnstile{margin-top:16px}

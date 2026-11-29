@@ -10,7 +10,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jetfire Apps | Apps and websites built to take off">
   <meta property="og:description" content="We design and build apps and websites for businesses and founders. Get a free quote.">
-  <meta property="og:image" content="img/og-image.jpg">
+  <meta property="og:image" content="https://jetfireapps.com/img/og-image.jpg">
+  <meta property="og:url" content="https://jetfireapps.com/">
+  <link rel="canonical" href="https://jetfireapps.com/">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="img/favicon.png">
@@ -118,14 +120,13 @@
         <ul><li>Reply within one business day</li><li>Free 30-minute planning call</li><li>Rough estimate before you commit</li></ul>
       </div>
 
-      <!-- Netlify Forms: submissions appear in your Netlify dashboard (Forms tab) and can be emailed to you. -->
-      <form id="rq" name="project-request" method="POST" data-netlify="true" netlify-honeypot="company_website" novalidate>
-        <input type="hidden" name="form-name" value="project-request">
+      <!-- Posts to the Cloudflare Worker (worker/routes/quote.ts), which saves the request and emails it to you. -->
+      <form id="rq" action="/api/quote" method="POST" novalidate>
         <input type="hidden" name="project_type" id="f-type">
         <input type="hidden" name="features" id="f-features">
         <input type="hidden" name="budget" id="f-budget">
         <input type="hidden" name="timeline" id="f-timeline">
-        <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hp"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="rq-prog" aria-hidden="true"><i id="prog"></i></div>
 
@@ -182,6 +183,8 @@
             <label for="phone">Phone (optional)<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
             <label for="business">Business name (optional)<input id="business" name="business" autocomplete="organization"></label>
           </div>
+          <!-- TODO: replace the site key with your own from Cloudflare → Turnstile. This test key always passes. -->
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="light" data-size="flexible"></div>
         </fieldset>
 
         <div class="rq-step rq-done" data-step="4" hidden tabindex="-1">
@@ -217,6 +220,7 @@
   </div>
 </footer>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="js/projects.js"></script>
 <script src="js/main.js"></script>
 </body>

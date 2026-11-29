@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jetfireapps",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    // The site has no build step: these files are served as they are.
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jetfire-leads",
+      // TODO: paste the database_id that `npx wrangler d1 create jetfire-leads` prints.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Where new project requests are emailed. TODO: change if you use a different inbox.
+    "NOTIFY_TO": "hello@jetfireapps.com",
+    // Sender address; its domain must be verified with Resend. Replies go to the client.
+    "NOTIFY_FROM": "Jetfire Apps <notifications@jetfireapps.com>"
+  },
+  "observability": { "enabled": true }
+}
