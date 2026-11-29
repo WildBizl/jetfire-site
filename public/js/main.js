@@ -36,7 +36,8 @@
   if (grid) {
     grid.innerHTML = projects.map(function (p) {
       var c1 = p.c1 || "#1d3a5f";
-      var tags = '<span>' + (p.type === "app" ? "App" : "Website") + (p.label ? " · " + esc(p.label) : "") + "</span>" +
+      var tags = (p.sample ? '<span class="smp">Sample</span>' : "") +
+        '<span>' + (p.type === "app" ? "App" : "Website") + (p.label ? " · " + esc(p.label) : "") + "</span>" +
         (p.result ? '<span class="res">' + esc(p.result) + "</span>" : "");
       var title = p.url
         ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + " ↗</a>"

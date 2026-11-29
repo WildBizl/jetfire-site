@@ -227,3 +227,4 @@ main .rq-chip.on,main .tagrow span.res{color:#1f4fc4}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .cf-turnstile{margin-top:16px}
+.tagrow span.smp{background:#fff4d6;color:#8a5a00}
