@@ -19,8 +19,8 @@
               you add your own.
 */
 window.JETFIRE_PROJECTS = [
-  { name: "Vermilion Sky Media", type: "web", label: "Client portal", result: "Online quotes",
-    blurb: "Real estate photo, video and 3D media across Ohio, with a quote form and a private portal for delivering client files.",
+  { name: "Vermilion Sky Media", type: "web", label: "Business site", result: "Online quotes",
+    blurb: "Real estate photo, video and 3D media across Ohio, with a portfolio, destination showcases and an online quote form.",
     image: "img/projects/vsm.jpg", url: "https://vermilionskymedia.com", c1: "#0f172a", c2: "#c2410c" },
   { name: "Black River Aerials", type: "web", label: "Client portal", result: "Maps and 3D models",
     blurb: "Construction progress mapping with scheduled drone flights. Clients check maps, 3D models and photos on a private project page.",
