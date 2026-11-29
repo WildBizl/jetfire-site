@@ -13,8 +13,7 @@
     {
       "binding": "DB",
       "database_name": "jetfire-leads",
-      // TODO: paste the database_id that `npx wrangler d1 create jetfire-leads` prints.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "715903c2-1a6f-4a05-ad13-ba1a5b9a62ee",
       "migrations_dir": "migrations"
     }
   ],
