@@ -255,3 +255,8 @@ main .fd-feature .cta{background:linear-gradient(90deg,var(--flame),#ff3d5a);box
   .fd-feature-shots img{width:140px}
   .fd-feature-shots img:nth-child(2){width:165px}
 }
+/* Real screenshots inside the drawn phone: keep the notch visible over dark screens */
+.phone .scr.shot{border-radius:14px;overflow:hidden}
+.phone:has(.scr.shot) .notch{background:#000;box-shadow:0 0 0 1.5px #1b2234;top:7px;z-index:2}
+.phone .scr.shot{position:relative}
+.phone .scr.shot img{position:absolute;inset:0}
