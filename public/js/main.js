@@ -28,6 +28,7 @@
   var stage = document.getElementById("stage");
   if (stage) {
     stage.innerHTML = web({ c1: "#1d3a5f", c2: "#e8b04a" }) + phone({ c1: "#7a4b2a", c2: "#d99a5b" });
+    stage.insertAdjacentHTML("beforeend", '<img class="hero-jet" src="img/f15.webp" alt="" width="1000" height="573">');
   }
 
   /* ---------- projects ---------- */
@@ -180,4 +181,41 @@
 
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- contrails: continue the jet's two thrust streaks along its flight path ---------- */
+  (function () {
+    var wrap = document.querySelector(".hero-wrap");
+    var svg = document.querySelector(".hero-contrail");
+    var jet = document.querySelector(".hero-jet");
+    if (!wrap || !svg || !jet) return;
+    // Streak tips in the jet image's own pixels (image is 1417 x 812 at full size)
+    var TIPS = [[2, 730], [80, 800.6]];
+    var BACK = [-0.853, 0.522];             // pointing backward along the streaks (about 31.5 degrees)
+    function f(n) { return Math.round(n * 10) / 10; }
+    function draw() {
+      var W = wrap.getBoundingClientRect(), J = jet.getBoundingClientRect();
+      if (!J.width) return;
+      var k = J.width / 460, sx = J.width / 1417, sy = J.height / 812;
+      svg.setAttribute("viewBox", "0 0 " + f(W.width) + " " + f(W.height));
+      var out = '<defs><filter id="cb1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="' + f(2.2 * k) + '"/></filter>' +
+                '<filter id="cb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="' + f(9 * k) + '"/></filter>';
+      var paths = "";
+      TIPS.forEach(function (t, i) {
+        var tx = J.left - W.left + t[0] * sx, ty = J.top - W.top + t[1] * sy;
+        var s0 = [tx - 26 * k * BACK[0], ty - 26 * k * BACK[1]];          // start inside the streak so they blend
+        var p1 = [s0[0] + 150 * k * BACK[0], s0[1] + 150 * k * BACK[1]];  // leave at the streak's angle
+        var p3 = [s0[0] - 330 * k, s0[1] + 130 * k];                       // flatter further back: the climb-out
+        var p2 = [p3[0] + 90 * k, p3[1]];
+        var d = "M" + f(s0[0]) + " " + f(s0[1]) + " C" + f(p1[0]) + " " + f(p1[1]) + " " + f(p2[0]) + " " + f(p2[1]) + " " + f(p3[0]) + " " + f(p3[1]);
+        var g = ' gradientUnits="userSpaceOnUse" x1="' + f(s0[0]) + '" y1="' + f(s0[1]) + '" x2="' + f(p3[0]) + '" y2="' + f(p3[1]) + '"';
+        out += '<linearGradient id="cc' + i + '"' + g + '><stop offset="0" stop-color="#a9b4ff" stop-opacity=".9"/><stop offset=".18" stop-color="#8f8cf0" stop-opacity=".55"/><stop offset=".55" stop-color="#6f7fe0" stop-opacity=".16"/><stop offset="1" stop-color="#6f7fe0" stop-opacity="0"/></linearGradient>' +
+               '<linearGradient id="ch' + i + '"' + g + '><stop offset="0" stop-color="#8fa0ff" stop-opacity="0"/><stop offset=".2" stop-color="#8fa0ff" stop-opacity=".28"/><stop offset=".6" stop-color="#7b6cff" stop-opacity=".1"/><stop offset="1" stop-color="#7b6cff" stop-opacity="0"/></linearGradient>';
+        paths += '<path d="' + d + '" fill="none" stroke="url(#ch' + i + ')" stroke-width="' + f(26 * k) + '" stroke-linecap="round" filter="url(#cb2)"/>' +
+                 '<path d="' + d + '" fill="none" stroke="url(#cc' + i + ')" stroke-width="' + f(4.5 * k) + '" stroke-linecap="round" filter="url(#cb1)"/>';
+      });
+      svg.innerHTML = out + "</defs>" + paths;
+    }
+    if (jet.complete) draw(); else jet.addEventListener("load", draw);
+    window.addEventListener("resize", draw);
+  })();
 })();
