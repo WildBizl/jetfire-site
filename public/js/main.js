@@ -192,6 +192,7 @@
     var TIPS = [[2, 730], [80, 800.6]];
     var BACK = [-0.853, 0.522];             // pointing backward along the streaks (about 31.5 degrees)
     function f(n) { return Math.round(n * 10) / 10; }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function draw() {
       var W = wrap.getBoundingClientRect(), J = jet.getBoundingClientRect();
       if (!J.width) return;
@@ -206,12 +207,32 @@
         var p1 = [s0[0] + 150 * k * BACK[0], s0[1] + 150 * k * BACK[1]];  // leave at the streak's angle
         var p3 = [s0[0] - 330 * k, s0[1] + 130 * k];                       // flatter further back: the climb-out
         var p2 = [p3[0] + 90 * k, p3[1]];
-        var d = "M" + f(s0[0]) + " " + f(s0[1]) + " C" + f(p1[0]) + " " + f(p1[1]) + " " + f(p2[0]) + " " + f(p2[1]) + " " + f(p3[0]) + " " + f(p3[1]);
+        function pathD(dx, dy) {
+          return "M" + f(s0[0] + dx) + " " + f(s0[1] + dy) + " C" + f(p1[0] + dx) + " " + f(p1[1] + dy) + " " + f(p2[0] + dx) + " " + f(p2[1] + dy) + " " + f(p3[0] + dx) + " " + f(p3[1] + dy);
+        }
+        var d = pathD(0, 0);
         var g = ' gradientUnits="userSpaceOnUse" x1="' + f(s0[0]) + '" y1="' + f(s0[1]) + '" x2="' + f(p3[0]) + '" y2="' + f(p3[1]) + '"';
         out += '<linearGradient id="cc' + i + '"' + g + '><stop offset="0" stop-color="#a9b4ff" stop-opacity=".9"/><stop offset=".18" stop-color="#8f8cf0" stop-opacity=".55"/><stop offset=".55" stop-color="#6f7fe0" stop-opacity=".16"/><stop offset="1" stop-color="#6f7fe0" stop-opacity="0"/></linearGradient>' +
                '<linearGradient id="ch' + i + '"' + g + '><stop offset="0" stop-color="#8fa0ff" stop-opacity="0"/><stop offset=".2" stop-color="#8fa0ff" stop-opacity=".28"/><stop offset=".6" stop-color="#7b6cff" stop-opacity=".1"/><stop offset="1" stop-color="#7b6cff" stop-opacity="0"/></linearGradient>';
         paths += '<path d="' + d + '" fill="none" stroke="url(#ch' + i + ')" stroke-width="' + f(26 * k) + '" stroke-linecap="round" filter="url(#cb2)"/>' +
                  '<path d="' + d + '" fill="none" stroke="url(#cc' + i + ')" stroke-width="' + f(4.5 * k) + '" stroke-linecap="round" filter="url(#cb1)"/>';
+        if (!reduce) {
+          // 1s and 0s streaming out of the thrust along three lanes of this contrail
+          [-1, 0, 1].forEach(function (lane, li) {
+            var ox = lane * 5 * k * -BACK[1], oy = lane * 5 * k * BACK[0];   // offset perpendicular to the flight path
+            var id = "cp" + i + "_" + li;
+            out += '<path id="' + id + '" d="' + pathD(ox, oy) + '" fill="none"/>';
+            var n = 6, dur = 2.4 + li * 0.35 + i * 0.2;
+            for (var q = 0; q < n; q++) {
+              var begin = -((q + li / 3) * dur / n);
+              var digit = Math.random() < 0.5 ? "0" : "1";
+              paths += '<text font-family="IBM Plex Mono, ui-monospace, monospace" font-size="' + f(9 * k) + '" fill="#c9d6ff" text-anchor="middle" opacity="0">' + digit +
+                '<animateMotion dur="' + dur + 's" begin="' + f(begin) + 's" repeatCount="indefinite" calcMode="linear" keyPoints="0;1" keyTimes="0;1"><mpath href="#' + id + '"/></animateMotion>' +
+                '<animate attributeName="opacity" values="0;.95;.7;0" keyTimes="0;.08;.45;1" dur="' + dur + 's" begin="' + f(begin) + 's" repeatCount="indefinite"/>' +
+                '<animate attributeName="font-size" values="' + f(10 * k) + ";" + f(7 * k) + '" dur="' + dur + 's" begin="' + f(begin) + 's" repeatCount="indefinite"/></text>';
+            }
+          });
+        }
       });
       svg.innerHTML = out + "</defs>" + paths;
     }
