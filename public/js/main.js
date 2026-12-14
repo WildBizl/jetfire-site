@@ -200,7 +200,7 @@
       svg.setAttribute("viewBox", "0 0 " + f(W.width) + " " + f(W.height));
       var out = '<defs><filter id="cb1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="' + f(2.2 * k) + '"/></filter>' +
                 '<filter id="cb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="' + f(9 * k) + '"/></filter>' +
-                '<filter id="cb3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="' + f(5 * k) + '"/></filter>';
+                '<filter id="cb3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="' + f(8 * k) + '"/></filter>';
       var paths = "";
       TIPS.forEach(function (t, i) {
         var tx = J.left - W.left + t[0] * sx, ty = J.top - W.top + t[1] * sy;
@@ -231,12 +231,12 @@
                '<linearGradient id="ch' + i + '"' + g + '><stop offset="0" stop-color="#6fc4ff" stop-opacity=".45"/><stop offset=".15" stop-color="#7fb0ff" stop-opacity=".35"/><stop offset=".6" stop-color="#7b62f0" stop-opacity=".1"/><stop offset="1" stop-color="#7b62f0" stop-opacity="0"/></linearGradient>';
         // blue glow from the engine nozzle down the flame, so the trail blends up into the exhaust
         var nz = [tx - 225 * sx * BACK[0], ty - 225 * sx * BACK[1]];        // nozzle: about 225 image px up the flame
-        var ge = [tx + 40 * k * BACK[0], ty + 40 * k * BACK[1]];            // fades out a little past the flame tip
-        var PN = [-BACK[1], BACK[0]], hw0 = 40 * sx, hw1 = 7 * k;
-        out += '<linearGradient id="cg' + i + '" gradientUnits="userSpaceOnUse" x1="' + f(nz[0]) + '" y1="' + f(nz[1]) + '" x2="' + f(ge[0]) + '" y2="' + f(ge[1]) + '"><stop offset="0" stop-color="#4fc8ff" stop-opacity="0"/><stop offset=".12" stop-color="#3fc4ff" stop-opacity=".8"/><stop offset=".6" stop-color="#5ab8ff" stop-opacity=".7"/><stop offset=".85" stop-color="#7fb0ff" stop-opacity=".4"/><stop offset="1" stop-color="#8fa8ff" stop-opacity="0"/></linearGradient>';
+        var ge = [tx + 70 * k * BACK[0], ty + 70 * k * BACK[1]];            // fades out past the flame tip
+        var PN = [-BACK[1], BACK[0]], hw0 = 46 * sx, hw1 = 12 * k;         // wider than the flame so its sharp edges soften
+        out += '<linearGradient id="cg' + i + '" gradientUnits="userSpaceOnUse" x1="' + f(nz[0]) + '" y1="' + f(nz[1]) + '" x2="' + f(ge[0]) + '" y2="' + f(ge[1]) + '"><stop offset="0" stop-color="#4fc8ff" stop-opacity="0"/><stop offset=".12" stop-color="#3fc4ff" stop-opacity=".6"/><stop offset=".5" stop-color="#5ab8ff" stop-opacity=".75"/><stop offset=".7" stop-color="#7cc0ff" stop-opacity=".7"/><stop offset=".85" stop-color="#8fb0ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fa8ff" stop-opacity="0"/></linearGradient>';
         paths += '<path d="M' + f(nz[0] + PN[0] * hw0) + ' ' + f(nz[1] + PN[1] * hw0) + ' L' + f(ge[0] + PN[0] * hw1) + ' ' + f(ge[1] + PN[1] * hw1) + ' L' + f(ge[0] - PN[0] * hw1) + ' ' + f(ge[1] - PN[1] * hw1) + ' L' + f(nz[0] - PN[0] * hw0) + ' ' + f(nz[1] - PN[1] * hw0) + 'Z" fill="url(#cg' + i + ')" filter="url(#cb3)"/>';
-        paths += '<path d="' + ribbon(12 * k, 70 * k) + '" fill="url(#ch' + i + ')" filter="url(#cb2)"/>' +
-                 '<path d="' + ribbon(5 * k, 30 * k) + '" fill="url(#cc' + i + ')" filter="url(#cb1)"/>';
+        paths += '<path d="' + ribbon(26 * k, 70 * k) + '" fill="url(#ch' + i + ')" filter="url(#cb2)"/>' +
+                 '<path d="' + ribbon(12 * k, 30 * k) + '" fill="url(#cc' + i + ')" filter="url(#cb1)"/>';
         if (!reduce) {
           // 1s and 0s streaming out of the thrust along three lanes of this contrail
           [-1, 0, 1].forEach(function (lane, li) {
