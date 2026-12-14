@@ -40,7 +40,9 @@
         '<span>' + (p.type === "app" ? "App" : "Website") + (p.label ? " · " + esc(p.label) : "") + "</span>" +
         (p.result ? '<span class="res">' + esc(p.result) + "</span>" : "");
       var title = p.url
-        ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + " ↗</a>"
+        ? (/^https?:/.test(p.url)
+          ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + " ↗</a>"
+          : '<a href="' + esc(p.url) + '">' + esc(p.name) + " →</a>")
         : esc(p.name);
       return '<article class="card" data-type="' + (p.type === "app" ? "app" : "web") + '">' +
         '<div class="vis" style="background:radial-gradient(circle at 50% 115%,' + c1 + 'aa,transparent 65%),#0b1220">' +
