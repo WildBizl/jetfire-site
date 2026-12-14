@@ -73,6 +73,8 @@ This site belongs in the same Cloudflare account as Vermilion Sky Media and Blac
 
 To deploy automatically on every push to GitHub, connect this repo to the Worker under **Settings → Builds**. Leave the build command empty and use `npx wrangler deploy` as the deploy command.
 
+The Cloudflare Workers and Pages app on GitHub must also have access to this repository (GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → Repository access). Without it, pushes don't start builds.
+
 ## Your hello@ inbox
 
 The site only *shows* hello@jetfireapps.com. To receive mail there, use either **Cloudflare Email Routing** (free; forwards to your personal inbox) or a mailbox provider such as iCloud+ custom domain, Google Workspace or Zoho. Both use the domain's MX records, so pick one.
