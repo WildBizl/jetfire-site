@@ -27,5 +27,8 @@ window.JETFIRE_PROJECTS = [
     image: "img/projects/bra.jpg", url: "https://blackriveraerials.com", c1: "#1e293b", c2: "#3b5ba5" },
   { name: "FlightDesk", type: "app", label: "iPhone + iPad", result: "Coming soon",
     blurb: "Job sites, leads and follow-ups for drone pilots: every site on one map, card scanning, follow-up reminders and before-and-after flight comparisons.",
-    image: "img/flightdesk/card-screen.webp", url: "/flightdesk", c1: "#c2410c", c2: "#ff6b1a" }
+    image: "img/flightdesk/card-screen.webp", url: "/flightdesk", c1: "#c2410c", c2: "#ff6b1a" },
+  { name: "CannaMaps", type: "web", label: "Web app", result: "Interactive maps",
+    blurb: "Location-based discovery app: interactive maps, listings and user accounts.",
+    image: "img/projects/cannamaps.jpg", url: "https://cannamaps.com", c1: "#28463a", c2: "#7cc24a" }
 ];
