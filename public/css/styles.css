@@ -72,7 +72,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding-block:28px 80px;position:relative;z-index:2}
 .lede{margin-bottom:30px}
 .stage{position:relative;height:440px}
-.stage::before{content:"";position:absolute;inset:10% 5%;border-radius:50%;background:radial-gradient(circle,rgba(123,108,255,.25),rgba(255,107,26,.15) 50%,transparent 72%);filter:blur(30px)}
+.stage::before{content:"";position:absolute;inset:10% 5%;border-radius:50%;background:radial-gradient(circle,rgba(123,108,255,.25),rgba(123,108,255,.12) 50%,transparent 72%);filter:blur(30px)}
 .stage .webf{position:absolute;width:86%;right:0;top:30px;transform:rotate(-4deg);border:1px solid #26324d}
 .stage .phone{position:absolute;width:150px;left:4%;bottom:0;transform:rotate(7deg)}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-mono);font-size:12px;color:var(--code);border:1px solid #1f3654;background:#0a1626;border-radius:999px;padding:6px 13px}
