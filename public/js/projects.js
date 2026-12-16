@@ -32,6 +32,6 @@ window.JETFIRE_PROJECTS = [
     blurb: "Location-based discovery app: interactive maps, listings and user accounts.",
     image: "img/projects/cannamaps.jpg", url: "https://cannamaps.com", c1: "#28463a", c2: "#7cc24a" },
   { name: "Blasted Genetics", type: "web", label: "Online store", result: "Shopping cart",
-    blurb: "Online store for an Ohio breeder: product drops, a shopping cart, testimonials and consultation booking.",
+    blurb: "A fast, mobile-friendly online store with product launches, a shopping cart, testimonials and consultation booking.",
     image: "img/projects/blastedgenetics.jpg", url: "https://blastedgenetics.com", c1: "#4c1d95", c2: "#84cc16" }
 ];
