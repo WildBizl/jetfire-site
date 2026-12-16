@@ -27,7 +27,7 @@
   /* ---------- hero devices (decorative, independent of the project list) ---------- */
   var stage = document.getElementById("stage");
   if (stage) {
-    stage.innerHTML = web({ image: "img/projects/bra.jpg" }) + phone({ image: "img/flightdesk/card-screen.webp" });
+    stage.innerHTML = web({ image: "img/projects/vsm.jpg" }) + phone({ image: "img/flightdesk/card-screen.webp" });
     stage.insertAdjacentHTML("beforeend", '<img class="hero-jet" src="img/f15.webp" alt="" width="1000" height="573">');
   }
 
