@@ -46,14 +46,15 @@
 
 <main id="main">
   <article class="mi prose">
-<p class="eff">Effective December 16, 2026</p>
+<p class="eff">Effective December 21, 2026</p>
 
 <p>FlightDesk is an app for drone pilots to track job sites, leads, clients, flights and follow-ups. It is made by Jetfire Apps, LLC ("we", "us"). This policy explains what happens to the information you put into FlightDesk.</p>
 <h2>The short version</h2>
 <ul>
 <li>We don't collect your data. FlightDesk has no accounts, no analytics, no advertising and no tracking, and it doesn't send your information to us.</li>
 <li>Your data stays on your devices and in your own private iCloud account, which we can't access.</li>
-<li>A few features use Apple services (maps, address search, iCloud). Apple handles that information under <a rel="noopener" href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
+<li>A few features use Apple services (maps, address search, weather, iCloud). Apple handles that information under <a rel="noopener" href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
+<li>Airspace and airport weather lookups send a location to public FAA services. They don't send your name or any other details.</li>
 </ul>
 <h2>Information you store in FlightDesk</h2>
 <p>You decide what goes into the app. That may include:</p>
@@ -63,6 +64,10 @@
 <li>notes, activity history, follow-up reminders and flight logs</li>
 <li>the services you offer, what you charge for a flight and whether it's been paid</li>
 <li>site visits (when you arrived and left) and drives (when and where you started and ended, and the miles)</li>
+<li>your home address, if you turn on automatic drive tracking</li>
+<li>invoices you make for clients</li>
+<li>your pilot records: Part 107 certificate, waivers, airspace authorizations, aircraft, batteries, maintenance notes, insurance, accident reports, checklists and local rules for sites</li>
+<li>the weather and airport report saved with each flight</li>
 <li>photos you add to flights, and logos, signatures, templates and price sheets for your brands</li>
 <li>contacts you import from a CSV file, and details read from business cards, signs or ads you scan</li>
 </ul>
@@ -76,24 +81,35 @@
 <li><strong>Address search.</strong> When you search for a place or enter a site address, the text you type is sent to Apple to find the location.</li>
 <li><strong>Directions.</strong> Tapping Directions or Start Drive opens the Apple Maps app with your destination.</li>
 <li><strong>Drive miles.</strong> To work out the miles for a drive you log, FlightDesk sends its start and end points to Apple Maps.</li>
+<li><strong>Weather.</strong> When you log a flight, FlightDesk asks Apple Weather for the conditions where you are. Apple's terms for weather data apply.</li>
 <li><strong>Notifications.</strong> Follow-up reminders are scheduled on your device. iCloud sync may use Apple's push service to tell your devices when there are changes.</li>
 </ul>
+<h2>FAA services the app uses</h2>
+<p>These are public US government services. FlightDesk sends them only what each lookup needs, never your name, contacts or other records, and Jetfire Apps, LLC doesn't receive or keep any of it.</p>
+<ul>
+<li><strong>Airspace.</strong> To show a site's airspace class and LAANC ceiling, FlightDesk sends that site's map location to the FAA's public airspace data, which is hosted for the FAA by Esri (ArcGIS). When you turn on airspace on the map, FlightDesk also sends the area the map is showing, so it can draw the airspace there.</li>
+<li><strong>Airport weather.</strong> To find the nearest airport report (METAR and TAF), FlightDesk sends a rough area around you, about 7 miles across, to the FAA's Aviation Weather Center (aviationweather.gov).</li>
+<li><strong>TFRs.</strong> FlightDesk downloads the FAA's full list of temporary flight restrictions from tfr.faa.gov and checks your sites against it on your device. No location is sent.</li>
+<li><strong>Links.</strong> NOTAM search and FAA DroneZone open in Safari, where the FAA's own privacy policy applies.</li>
+</ul>
+<p>These services may keep ordinary web server logs, such as the time of a request and your IP address, under their own policies.</p>
 <p>FlightDesk doesn't include any third-party analytics, advertising or tracking code.</p>
 <h2>Permissions</h2>
 <p>FlightDesk only asks for a permission when you use the feature that needs it, and works without the ones you decline:</p>
 <ul>
 <li><strong>Camera.</strong> Lets you scan business cards, signs and ads to create leads. Text is read on your device using Apple's built-in text recognition; the images aren't uploaded.</li>
-<li><strong>Location (while using the app).</strong> Shows your position on the project map, and on Apple Watch lists the closest job sites first. If you log a drive, FlightDesk saves where it started and where it ended so it can work out the miles. It doesn't record your route and doesn't track your location in the background. Drives are stored with the rest of your FlightDesk data, on your devices and in your own private iCloud, and you can delete them in the app.</li>
+<li><strong>Location (while using the app).</strong> Shows your position on the project map, gets the weather where you fly, and on Apple Watch lists the closest job sites first. If you log a drive, FlightDesk saves where it started and where it ended so it can work out the miles. It doesn't record your route. Drives are stored with the rest of your FlightDesk data, on your devices and in your own private iCloud, and you can delete them in the app.</li>
+<li><strong>Location (always), only if you turn on automatic drive tracking.</strong> FlightDesk asks iOS to tell it when you reach the place a drive is going to, when you leave a job site, and when you get home, so it can mark your arrival, your time on site and the end of the drive without the app open. Only those places are watched, on your iPhone. Your route isn't recorded and nothing is sent to us. Turn it off in FlightDesk under <strong>Settings &gt; Drives</strong>, or set location to While Using in the Settings app.</li>
 <li><strong>Photos.</strong> You choose specific photos to add to flights or brands. FlightDesk only saves to your photo library when you choose to save an image.</li>
-<li><strong>Notifications.</strong> Lets FlightDesk remind you about follow-ups.</li>
+<li><strong>Notifications.</strong> Lets FlightDesk remind you about follow-ups, records that are about to expire, accident report deadlines, and arrivals during automatic drive tracking.</li>
 </ul>
 <p>You can change these at any time in the Settings app.</p>
 <h2>Email, messages and sharing</h2>
-<p>When you send an intro email or text, FlightDesk opens Apple's Mail or Messages screen with the message filled in. You review and send it yourself; we never send messages on your behalf and don't see what you send. When you share a before-and-after image or other content, it goes only where you choose to share it.</p>
+<p>When you send an intro email or text, FlightDesk opens Apple's Mail or Messages screen with the message filled in. You review and send it yourself; we never send messages on your behalf and don't see what you send. When you share a before-and-after image, an invoice, an export file or other content, it goes only where you choose to share it.</p>
 <h2>Widget</h2>
 <p>The FlightDesk Home Screen widget shows your upcoming follow-ups. It reads a small summary that the app saves on your device; nothing is sent elsewhere.</p>
 <h2>Keeping and deleting your data</h2>
-<p>Your data stays until you delete it. You can delete any project, lead, client, flight, site visit, drive or photo in the app. Deleting the app removes the data on that device. To remove data stored in iCloud, go to <strong>Settings &gt; [your name] &gt; iCloud &gt; Storage</strong> (or Manage Account Storage), choose FlightDesk, and delete its data.</p>
+<p>Your data stays until you delete it. You can delete any project, lead, client, flight, site visit, drive, invoice, record or photo in the app. Deleting the app removes the data on that device. To remove data stored in iCloud, go to <strong>Settings &gt; [your name] &gt; iCloud &gt; Storage</strong> (or Manage Account Storage), choose FlightDesk, and delete its data.</p>
 <h2>Children</h2>
 <p>FlightDesk is a business tool and isn't directed to children under 13. We don't knowingly collect information from children.</p>
 <h2>Changes to this policy</h2>
